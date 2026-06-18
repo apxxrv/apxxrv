@@ -1,0 +1,121 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .trace-core-wrap {
+        animation: pulse-core 3s ease-in-out infinite;
+        transform-origin: 100px 100px;
+      }
+
+      .orbit-line {
+        stroke: url(#orbit-grad);
+        stroke-dasharray: 4 4;
+        animation: rotate-orbit 20s linear infinite;
+        transform-origin: 100px 100px;
+      }
+
+      .orbit-line-fast {
+        stroke: #ff6b4a;
+        stroke-opacity: 0.3;
+        animation: rotate-orbit-reverse 15s linear infinite;
+        transform-origin: 100px 100px;
+      }
+
+      .node-wrap {
+        animation: pulse-node 2s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      .node-wrap-delayed {
+        animation: pulse-node 2.5s ease-in-out infinite;
+        animation-delay: 0.5s;
+        transform-origin: center;
+      }
+
+      .connect-line {
+        stroke: #ff6b4a;
+        stroke-opacity: 0.4;
+        stroke-width: 1.5;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: draw-line 4s ease-in-out infinite;
+      }
+
+      @keyframes pulse-core {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.2); opacity: 1; }
+      }
+
+      @keyframes pulse-node {
+        0%, 100% { transform: scale(1); opacity: 0.7; }
+        50% { transform: scale(1.35); opacity: 1; }
+      }
+
+      @keyframes rotate-orbit {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes rotate-orbit-reverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+
+      @keyframes draw-line {
+        0% { stroke-dashoffset: 100; }
+        50% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -100; }
+      }
+    </style>
+
+    <filter id="glow-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="orbit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b4a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#b23b1e" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="200" rx="12" fill="#08080a" fill-opacity="0.9" stroke="#1f1f23" stroke-width="1"/>
+
+  <!-- Orbits -->
+  <circle cx="100" cy="100" r="75" fill="none" class="orbit-line" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="50" fill="none" class="orbit-line-fast" stroke-width="1" stroke-dasharray="8 6"/>
+  <circle cx="100" cy="100" r="28" fill="none" stroke="#ff6b4a" stroke-opacity="0.15" stroke-width="1"/>
+
+  <!-- Connecting Node Lines -->
+  <line x1="100" y1="100" x2="60" y2="60" class="connect-line"/>
+  <line x1="100" y1="100" x2="150" y2="70" class="connect-line" style="animation-delay: 1s;"/>
+  <line x1="100" y1="100" x2="120" y2="150" class="connect-line" style="animation-delay: 2s;"/>
+  <line x1="60" y1="60" x2="150" y2="70" stroke="#ff6b4a" stroke-opacity="0.15" stroke-width="1"/>
+  <line x1="120" y1="150" x2="60" y2="60" stroke="#ff6b4a" stroke-opacity="0.15" stroke-width="1"/>
+
+  <!-- Core Pulse -->
+  <g class="trace-core-wrap">
+    <circle cx="100" cy="100" r="13" fill="#ff6b4a" filter="url(#glow-filter)"/>
+  </g>
+  <circle cx="100" cy="100" r="5" fill="#ffffff"/>
+
+  <!-- Nodes -->
+  <g class="node-wrap" style="transform-origin: 60px 60px;">
+    <circle cx="60" cy="60" r="5" fill="#ff8e75"/>
+  </g>
+  <g class="node-wrap-delayed" style="transform-origin: 150px 70px;">
+    <circle cx="150" cy="70" r="5" fill="#ff522c"/>
+  </g>
+  <g class="node-wrap" style="transform-origin: 120px 150px; animation-delay: 0.3s;">
+    <circle cx="120" cy="150" r="5" fill="#ff8e75"/>
+  </g>
+  <g class="node-wrap-delayed" style="transform-origin: 45px 120px;">
+    <circle cx="45" cy="120" r="4" fill="#ff522c"/>
+  </g>
+
+  <!-- Soft ambient glow -->
+  <circle cx="100" cy="100" r="35" fill="#ff6b4a" fill-opacity="0.08" filter="url(#glow-filter)"/>
+</svg>

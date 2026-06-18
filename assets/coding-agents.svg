@@ -1,0 +1,75 @@
+<svg viewBox="0 0 620 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated coding agents ascii strip">
+  <defs>
+    <style><![CDATA[
+      .bg   { fill: #08080a; }
+      .mono { font-family: 'JetBrains Mono','Courier New',monospace; font-weight: 600; }
+      .name { font-family: 'JetBrains Mono','Courier New',monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; }
+
+      .a { animation: power 3s ease-in-out infinite; }
+      .a1 { animation-delay: 0s;    }
+      .a2 { animation-delay: 0.4s;  }
+      .a3 { animation-delay: 0.8s;  }
+      .a4 { animation-delay: 1.2s;  }
+      .a5 { animation-delay: 1.6s;  }
+
+      @keyframes power {
+        0%, 100% { opacity: 0.28; filter: none; }
+        30%, 55% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+      }
+
+      .divider {
+        stroke: #1f1f23;
+        stroke-width: 1;
+      }
+    ]]></style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="620" height="140" rx="12"/>
+  <rect x="0" y="0" width="620" height="140" rx="12" fill="none" stroke="#1f1f23" stroke-width="1"/>
+
+  <!-- Dividers -->
+  <line class="divider" x1="124" y1="20" x2="124" y2="120"/>
+  <line class="divider" x1="248" y1="20" x2="248" y2="120"/>
+  <line class="divider" x1="372" y1="20" x2="372" y2="120"/>
+  <line class="divider" x1="496" y1="20" x2="496" y2="120"/>
+
+  <!-- claude -->
+  <g class="a a1" fill="#d97757">
+    <text class="mono" font-size="17" x="62" y="48" text-anchor="middle" xml:space="preserve"> .--. </text>
+    <text class="mono" font-size="17" x="62" y="66" text-anchor="middle" xml:space="preserve">[o  o]</text>
+    <text class="mono" font-size="17" x="62" y="84" text-anchor="middle" xml:space="preserve"> '--' </text>
+    <text class="name" x="62" y="114" text-anchor="middle">CLAUDE</text>
+  </g>
+
+  <!-- cursor -->
+  <g class="a a2" fill="#e6e6e6">
+    <text class="mono" font-size="17" x="186" y="48" text-anchor="middle" xml:space="preserve"> .--. </text>
+    <text class="mono" font-size="17" x="186" y="66" text-anchor="middle" xml:space="preserve">[-  -]</text>
+    <text class="mono" font-size="17" x="186" y="84" text-anchor="middle" xml:space="preserve"> '--' </text>
+    <text class="name" x="186" y="114" text-anchor="middle">CURSOR</text>
+  </g>
+
+  <!-- copilot -->
+  <g class="a a3" fill="#7ee787">
+    <text class="mono" font-size="17" x="310" y="48" text-anchor="middle" xml:space="preserve"> .--. </text>
+    <text class="mono" font-size="17" x="310" y="66" text-anchor="middle" xml:space="preserve">[O  O]</text>
+    <text class="mono" font-size="17" x="310" y="84" text-anchor="middle" xml:space="preserve"> '--' </text>
+    <text class="name" x="310" y="114" text-anchor="middle">COPILOT</text>
+  </g>
+
+  <!-- codex -->
+  <g class="a a4" fill="#b39ddb">
+    <text class="mono" font-size="17" x="434" y="48" text-anchor="middle" xml:space="preserve"> .--. </text>
+    <text class="mono" font-size="17" x="434" y="66" text-anchor="middle" xml:space="preserve">[*  *]</text>
+    <text class="mono" font-size="17" x="434" y="84" text-anchor="middle" xml:space="preserve"> '--' </text>
+    <text class="name" x="434" y="114" text-anchor="middle">CODEX</text>
+  </g>
+
+  <!-- gemini -->
+  <g class="a a5" fill="#4285f4">
+    <text class="mono" font-size="17" x="558" y="48" text-anchor="middle" xml:space="preserve"> .--. </text>
+    <text class="mono" font-size="17" x="558" y="66" text-anchor="middle" xml:space="preserve">[+  +]</text>
+    <text class="mono" font-size="17" x="558" y="84" text-anchor="middle" xml:space="preserve"> '--' </text>
+    <text class="name" x="558" y="114" text-anchor="middle">GEMINI</text>
+  </g>
+</svg>

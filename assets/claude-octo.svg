@@ -1,0 +1,87 @@
+<svg viewBox="0 0 400 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Claude octopus ASCII art">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style><![CDATA[
+      .bg    { fill: #08080a; }
+      .bar   { fill: #15161a; }
+      .art   { font-family: 'JetBrains Mono','Courier New',monospace; font-weight: 500; }
+      .ink   { fill: #d97757; }
+      .dim   { fill: #6a6a6a; font-family: 'JetBrains Mono','Courier New',monospace; }
+      .label { fill: #2563eb; font-family: 'JetBrains Mono','Courier New',monospace; font-weight: 600; }
+
+      .octo  { animation: bob 3.2s ease-in-out infinite; }
+      .fA    { animation: blinkA 2.4s steps(1) infinite; }
+      .fB    { animation: blinkB 2.4s steps(1) infinite; }
+      .cur   { animation: cursor 1s steps(1) infinite; }
+
+      @keyframes bob {
+        0%,100% { transform: translateY(0); }
+        50%     { transform: translateY(-5px); }
+      }
+      @keyframes blinkA {
+        0%, 72%  { opacity: 1; }
+        76%, 94% { opacity: 0; }
+        100%     { opacity: 1; }
+      }
+      @keyframes blinkB {
+        0%, 72%  { opacity: 0; }
+        76%, 94% { opacity: 1; }
+        100%     { opacity: 0; }
+      }
+      @keyframes cursor {
+        0%, 50%   { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+    ]]></style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="400" height="392" rx="12"/>
+  <rect x="0" y="0" width="400" height="392" rx="12" fill="none" stroke="#1f1f23" stroke-width="1"/>
+  <rect class="bar" x="0" y="0" width="400" height="34" rx="12"/>
+  <rect class="bar" x="0" y="20" width="400" height="14"/>
+  <circle cx="22" cy="17" r="5" fill="#ff6b4a"/>
+  <circle cx="40" cy="17" r="5" fill="#d97757"/>
+  <circle cx="58" cy="17" r="5" fill="#b25a3c"/>
+  <text class="dim" x="200" y="21" font-size="12" text-anchor="middle">claude — octo.sh</text>
+
+  <g class="octo" filter="url(#glow)">
+    <g class="fA">
+      <text class="art ink" font-size="20" xml:space="preserve">
+        <tspan x="80" y="84">     .-"""""-.</tspan>
+        <tspan x="80" dy="24">   .'         '.</tspan>
+        <tspan x="80" dy="24">  /   o     o   \</tspan>
+        <tspan x="80" dy="24"> |       &gt;       |</tspan>
+        <tspan x="80" dy="24"> |     \___/     |</tspan>
+        <tspan x="80" dy="24">  \             /</tspan>
+        <tspan x="80" dy="24">   '.._______..'</tspan>
+        <tspan x="80" dy="24">    / /  |  \ \</tspan>
+        <tspan x="80" dy="24">   ( (   |   ) )</tspan>
+        <tspan x="80" dy="24">    ) )  |  ( (</tspan>
+        <tspan x="80" dy="24">   /_/   |   \_\</tspan>
+      </text>
+    </g>
+    <g class="fB">
+      <text class="art ink" font-size="20" xml:space="preserve">
+        <tspan x="80" y="84">     .-"""""-.</tspan>
+        <tspan x="80" dy="24">   .'         '.</tspan>
+        <tspan x="80" dy="24">  /   -     -   \</tspan>
+        <tspan x="80" dy="24"> |       &gt;       |</tspan>
+        <tspan x="80" dy="24"> |     \___/     |</tspan>
+        <tspan x="80" dy="24">  \             /</tspan>
+        <tspan x="80" dy="24">   '.._______..'</tspan>
+        <tspan x="80" dy="24">    \ \  |  / /</tspan>
+        <tspan x="80" dy="24">   ) )   |   ( (</tspan>
+        <tspan x="80" dy="24">    ( (  |  ) )</tspan>
+        <tspan x="80" dy="24">   \_\   |   /_/</tspan>
+      </text>
+    </g>
+  </g>
+
+  <text x="80" y="372" font-size="13" xml:space="preserve"><tspan class="label">&gt; </tspan><tspan class="dim">agent.claude // online </tspan><tspan class="cur ink">_</tspan></text>
+</svg>

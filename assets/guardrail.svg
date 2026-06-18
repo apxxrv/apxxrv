@@ -1,0 +1,146 @@
+<svg viewBox="0 0 680 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Outfit:wght@500;600;700&amp;display=swap');
+
+      .bg { fill: #08080a; }
+      .card-bg { fill: #0d0e14; stroke: #1f1f23; stroke-width: 1.5; }
+      
+      .label-title {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      
+      .code-text {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        fill: #888da8;
+      }
+
+      .red-glow { filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.4)); }
+      .green-glow { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.4)); }
+      .blue-glow { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); }
+
+      /* Scan animation */
+      .scan-line {
+        stroke: #3b82f6;
+        stroke-width: 2;
+        stroke-opacity: 0.8;
+        filter: drop-shadow(0 0 6px #3b82f6);
+        animation: scan 3s ease-in-out infinite;
+      }
+
+      @keyframes scan {
+        0%, 100% { transform: translateX(0); opacity: 0; }
+        10% { opacity: 1; }
+        50% { transform: translateX(100px); opacity: 1; }
+        90% { opacity: 1; transform: translateX(100px); }
+        98% { opacity: 0; transform: translateX(100px); }
+      }
+
+      /* Pulse animations */
+      .pulse-red { animation: pulse-r 2.5s ease-in-out infinite; }
+      .pulse-green { animation: pulse-g 2.5s ease-in-out infinite; }
+      
+      @keyframes pulse-r {
+        0%, 100% { stroke: #ef4444; stroke-opacity: 0.4; }
+        50% { stroke: #f87171; stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(239,68,68,0.6)); }
+      }
+      
+      @keyframes pulse-g {
+        0%, 100% { stroke: #22c55e; stroke-opacity: 0.4; }
+        50% { stroke: #4ade80; stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(34,197,94,0.6)); }
+      }
+
+      /* Arrow animation */
+      .flow-arrow {
+        stroke: #3b82f6;
+        stroke-width: 2;
+        fill: none;
+        stroke-dasharray: 6 4;
+        animation: flow 10s linear infinite;
+      }
+
+      @keyframes flow {
+        to { stroke-dashoffset: -100; }
+      }
+    </style>
+
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+
+    <radialGradient id="glow-mid" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="680" height="180" rx="12" class="bg" stroke="#1f1f23" stroke-width="1"/>
+  
+  <!-- Glowing center -->
+  <circle cx="340" cy="90" r="100" fill="url(#glow-mid)"/>
+
+  <!-- FLOW ARROWS -->
+  <!-- Left to Center -->
+  <path d="M 230 90 L 290 90" class="flow-arrow"/>
+  <polygon points="290,90 284,86 284,94" fill="#3b82f6"/>
+  <!-- Center to Right -->
+  <path d="M 390 90 L 450 90" class="flow-arrow"/>
+  <polygon points="450,90 444,86 444,94" fill="#3b82f6"/>
+
+  <!-- LEFT CARD: RAW AGENT DIFF (VIOLATING) -->
+  <g transform="translate(30, 25)">
+    <rect width="200" height="130" rx="8" class="card-bg pulse-red" />
+    <rect width="200" height="24" rx="8" fill="#180e12" stroke="#ef4444" stroke-opacity="0.3" stroke-width="1"/>
+    
+    <!-- Title -->
+    <text x="12" y="16" class="label-title" fill="#ef4444">Agent Output [Violating]</text>
+    <circle cx="188" cy="12" r="4" fill="#ef4444"/>
+    
+    <!-- Code Snippet -->
+    <text x="12" y="44" class="code-text">
+      <tspan x="12" dy="0" fill="#656b8a">1  // DB Connection</tspan>
+      <tspan x="12" dy="14" fill="#ef4444">-  const db_pass = "admin123";</tspan>
+      <tspan x="12" dy="14" fill="#656b8a">2  const db_host = "localhost";</tspan>
+      <tspan x="12" dy="14" fill="#ef4444">-  connect(db_host, db_pass);</tspan>
+      <tspan x="12" dy="18" fill="#e2e8f0" font-weight="600">⚠ Secret leak detected</tspan>
+    </text>
+  </g>
+
+  <!-- MIDDLE: TRACE RULE ENGINE (GOVERNANCE SHIELD) -->
+  <g transform="translate(300, 50)" class="blue-glow">
+    <!-- Outer Ring -->
+    <circle cx="40" cy="40" r="34" fill="none" stroke="url(#shield-grad)" stroke-width="2" stroke-dasharray="12 6"/>
+    <!-- Shield Icon/Core -->
+    <circle cx="40" cy="40" r="24" fill="#0d0e14" stroke="#3b82f6" stroke-width="1.5"/>
+    <path d="M 40 28 L 49 32 L 49 42 C 49 48 44 52 40 54 C 36 52 31 48 31 42 L 31 32 Z" fill="url(#shield-grad)"/>
+    <text x="40" y="72" font-family="'Outfit', sans-serif" font-weight="700" font-size="8px" fill="#3b82f6" text-anchor="middle" letter-spacing="1px">TRACE ENGINE</text>
+  </g>
+  <!-- Laser Scanline -->
+  <line x1="290" y1="35" x2="290" y2="145" class="scan-line"/>
+
+  <!-- RIGHT CARD: SAFE GOVERNED DIFF (VERIFIED) -->
+  <g transform="translate(450, 25)">
+    <rect width="200" height="130" rx="8" class="card-bg pulse-green" />
+    <rect width="200" height="24" rx="8" fill="#0d1811" stroke="#22c55e" stroke-opacity="0.3" stroke-width="1"/>
+    
+    <!-- Title -->
+    <text x="12" y="16" class="label-title" fill="#22c55e">Governed &amp; Repaired</text>
+    <circle cx="188" cy="12" r="4" fill="#22c55e"/>
+    
+    <!-- Code Snippet -->
+    <text x="12" y="44" class="code-text">
+      <tspan x="12" dy="0" fill="#656b8a">1  // DB Connection</tspan>
+      <tspan x="12" dy="14" fill="#22c55e">+  const pass = process.env.DB_PASS;</tspan>
+      <tspan x="12" dy="14" fill="#656b8a">2  const db_host = "localhost";</tspan>
+      <tspan x="12" dy="14" fill="#22c55e">+  connect(db_host, pass);</tspan>
+      <tspan x="12" dy="18" fill="#e2e8f0" font-weight="600">✓ Repaired auto-revert</tspan>
+    </text>
+  </g>
+</svg>

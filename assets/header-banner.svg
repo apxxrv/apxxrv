@@ -1,0 +1,181 @@
+<svg viewBox="0 0 800 240" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Import Google Fonts -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;family=Outfit:wght@300;400;600;800&amp;display=swap');
+
+      .bg {
+        fill: #08080a;
+      }
+      
+      .border-line {
+        stroke: url(#border-grad);
+        stroke-width: 1.5;
+        fill: none;
+      }
+
+      .title {
+        font-family: 'Outfit', -apple-system, sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        letter-spacing: 6px;
+        fill: #ffffff;
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+      }
+
+      .subtitle-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: 2px;
+        fill: #6b7280;
+      }
+
+      .terminal-text {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 1px;
+        fill: #3b82f6;
+      }
+
+      /* Glowing filters */
+      .glow-blue {
+        filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+      }
+      .glow-purple {
+        filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.4));
+      }
+
+      /* Keyframe animations */
+      @keyframes pulse-glow {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.8)); }
+      }
+
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0px) translateX(0px); }
+        50% { transform: translateY(-8px) translateX(4px); }
+      }
+
+      @keyframes float-slower {
+        0%, 100% { transform: translateY(0px) translateX(0px); }
+        50% { transform: translateY(6px) translateX(-6px); }
+      }
+
+      .floating-star-1 {
+        animation: float-slow 6s ease-in-out infinite;
+      }
+
+      .floating-star-2 {
+        animation: float-slower 8s ease-in-out infinite;
+      }
+
+      /* Typing Animation logic with CSS */
+      .typewriter-line {
+        opacity: 0;
+        animation: type-sequence 16s infinite;
+      }
+
+      .line-1 { animation-delay: 0s; }
+      .line-2 { animation-delay: 4s; }
+      .line-3 { animation-delay: 8s; }
+      .line-4 { animation-delay: 12s; }
+
+      @keyframes type-sequence {
+        0% { opacity: 0; transform: translateY(4px); }
+        4% { opacity: 1; transform: translateY(0); }
+        20% { opacity: 1; transform: translateY(0); }
+        24% { opacity: 0; transform: translateY(-4px); }
+        100% { opacity: 0; }
+      }
+
+      .cursor {
+        animation: blink 0.8s step-end infinite;
+        fill: #3b82f6;
+      }
+
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+    </style>
+
+    <!-- Gradients -->
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <radialGradient id="glow-left" cx="0%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-right" cx="100%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="240" rx="16" class="bg"/>
+  
+  <!-- Glowing overlays -->
+  <rect width="800" height="240" rx="16" fill="url(#glow-left)"/>
+  <rect width="800" height="240" rx="16" fill="url(#glow-right)"/>
+  
+  <!-- Grid Overlay -->
+  <rect width="800" height="240" rx="16" fill="url(#grid)"/>
+
+  <!-- Stars / Particles -->
+  <g class="floating-star-1">
+    <circle cx="120" cy="60" r="1.5" fill="#3b82f6" opacity="0.6" />
+    <circle cx="680" cy="180" r="2" fill="#8b5cf6" opacity="0.5" />
+    <polygon points="250,50 252,55 257,55 253,58 255,63 250,60 245,63 247,58 243,55 248,55" fill="#ffffff" opacity="0.3" />
+  </g>
+  <g class="floating-star-2">
+    <circle cx="700" cy="70" r="1" fill="#ec4899" opacity="0.7" />
+    <circle cx="150" cy="170" r="2.5" fill="#3b82f6" opacity="0.4" />
+    <polygon points="580,45 581.5,49 586,49 582.5,51.5 584,56 580,53.5 576,56 577.5,51.5 574,49 578.5,49" fill="#8b5cf6" opacity="0.4" />
+  </g>
+
+  <!-- Border -->
+  <rect x="1" y="1" width="798" height="238" rx="15" class="border-line"/>
+
+  <!-- Content Group -->
+  <g transform="translate(400, 120)" text-anchor="middle">
+    <!-- Main Title -->
+    <text y="-25" class="title">APOORV SINGH</text>
+    
+    <!-- Subtitle Label -->
+    <text y="15" class="subtitle-label">ASU COMPUTER SCIENCE · CO-FOUNDER @ TRACE</text>
+    
+    <!-- Typing Terminal Area -->
+    <g transform="translate(0, 48)">
+      <!-- Line 1 -->
+      <g class="typewriter-line line-1">
+        <text class="terminal-text glow-blue">BUILDING FOR THE AGENTIC ERA</text>
+      </g>
+      
+      <!-- Line 2 -->
+      <g class="typewriter-line line-2">
+        <text class="terminal-text glow-blue">AI AGENTS · GOVERNANCE · INFRA</text>
+      </g>
+      
+      <!-- Line 3 -->
+      <g class="typewriter-line line-3">
+        <text class="terminal-text glow-blue">CLAUDE CODE · MCP · AWS BEDROCK</text>
+      </g>
+      
+      <!-- Line 4 -->
+      <g class="typewriter-line line-4">
+        <text class="terminal-text glow-blue">FOUNDER @ TRACE · SHIPPING AI</text>
+      </g>
+    </g>
+  </g>
+</svg>
